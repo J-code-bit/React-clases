@@ -1,38 +1,43 @@
 import './App.css'
-import { Boton } from './components/Boton';
-import { Item1 } from './components/Item1';
-import { Item2 } from './components/Item2';
-import { Item3 } from './components/Item3';
-import { Item4 } from './components/Item4';
-import { Item5 } from './components/Item5';
-import { Item6 } from './components/Item6';
+import { Footer } from './components/Footer/Footer';
+import { Header } from './components/Header/Header';
+import { ItemListContainer } from './components/ItemListContainer/ItemListContainer';
+
 
 function App() {
+  
+  //ARRAY PROVISORIO H/TENER ESTADOS
+  const arrayProductos = [
+                          {
+                            id:1,
+                            nombre:"Remera", 
+                            precio: 20000, 
+                            descripcion: "Remera de algodon",
+                          },
+                          {
+                            id:2, 
+                            nombre:"Pantalon",
+                            precio: 80000,
+                            descripcion: "Pantalon de jean",
+                          },
+                          {
+                            id:3,
+                            nombre:"Zapatillas",
+                            precio: 11000,
+                            descripcion: "Zapatillas deportivas",
+                          },
+                          ];
 //  const [count, setCount] = useState(0)
-    const prod = {nombre:"Remera", precio: 10000, descripcion: "LALALALA"};
+    //const prod = {nombre:"Remera", precio: 10000, descripcion: "LALALALA"};
 
   return (
     <>
       <div>
-        <Boton texto={"Enviar"} color={"green"}/>
-        <Boton texto={"Cancelar"} color={"red"}/>
-        <Item1
-          nombre={prod.nombre} 
-          precio={prod.precio}
-          descripcion={prod.descripcion}
-          >
-          <button>Un Boton</button>
-        </Item1>
-        <Item2 item={prod}/>
-        <Item3 {...prod}/>
-        <Item4 {...prod} destacado = {true}/>
-        <Item6 nombre="Remera" precio={5000} />
-        <Item5>
-          <p>Item 5</p>
-          <hi>Este tiene children</hi>
-          <p>{prod.nombre}</p>
-          <p>{prod.precio}</p>
-        </Item5>
+        <Header/>
+        <ItemListContainer titulo = {"Bienvenidos a la tienda de Embark"} 
+                          productos = {arrayProductos}
+        />
+        <Footer/>
       </div>
     </>
   );
